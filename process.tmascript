@@ -1,0 +1,9 @@
+state.gain = min(12, max(1, param.drive + input.drive_cv * param.depth))
+state.offset = min(2, max(-2, param.bias + input.bias_cv * 0.25))
+state.x = input.audio * state.gain + state.offset
+state.folded = 1 - abs(4 * wrap((state.x + 1) * 0.25) - 2)
+state.shaped = state.folded * (1 - param.round) + sin(state.folded * 1.57079632679) * param.round
+state.dc = state.dc + (state.shaped - state.dc) * min(1, 62.831853 / sample_rate)
+state.wet = min(1, max(-1, (state.shaped - state.dc) * 0.8))
+out.fold = state.wet
+out.mixout = min(1, max(-1, input.audio * (1 - param.mix) + state.wet * param.mix))

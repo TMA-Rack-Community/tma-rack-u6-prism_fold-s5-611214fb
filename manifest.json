@@ -1,0 +1,93 @@
+{
+    "schema": 1,
+    "id": "u6.prism_fold",
+    "version": "1.0.0",
+    "name": "PRISM FOLD",
+    "description": "West Coast-style voltage-controlled wavefolding: reshape a sine or triangle into rich harmonics. Drive, bias, rounded folds, bipolar CV depth and dry/wet blend.",
+    "author": "The Monk Project",
+    "license": "MIT",
+    "ports": [
+        {
+            "id": "audio",
+            "name": "IN",
+            "signal": "audio",
+            "direction": "in"
+        },
+        {
+            "id": "drive_cv",
+            "name": "DRIVE CV",
+            "signal": "cv",
+            "direction": "in"
+        },
+        {
+            "id": "bias_cv",
+            "name": "BIAS CV",
+            "signal": "cv",
+            "direction": "in"
+        },
+        {
+            "id": "fold",
+            "name": "FOLD",
+            "signal": "audio",
+            "direction": "out"
+        },
+        {
+            "id": "mixout",
+            "name": "OUT",
+            "signal": "audio",
+            "direction": "out"
+        }
+    ],
+    "knobs": [
+        {
+            "id": "drive",
+            "name": "DRIVE",
+            "min": 1,
+            "max": 12,
+            "default": 3.5,
+            "unit": "x"
+        },
+        {
+            "id": "bias",
+            "name": "BIAS",
+            "min": -1,
+            "max": 1,
+            "default": 0,
+            "unit": ""
+        },
+        {
+            "id": "round",
+            "name": "ROUND",
+            "min": 0,
+            "max": 1,
+            "default": 0.45,
+            "unit": ""
+        },
+        {
+            "id": "depth",
+            "name": "CV AMT",
+            "min": -4,
+            "max": 4,
+            "default": 2,
+            "unit": "x/V"
+        },
+        {
+            "id": "mix",
+            "name": "MIX",
+            "min": 0,
+            "max": 1,
+            "default": 0.85,
+            "unit": ""
+        }
+    ],
+    "state": {
+        "gain": 0,
+        "offset": 0,
+        "x": 0,
+        "folded": 0,
+        "shaped": 0,
+        "dc": 0,
+        "wet": 0
+    },
+    "git_url": ""
+}

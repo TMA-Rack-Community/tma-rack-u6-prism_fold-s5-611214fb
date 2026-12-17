@@ -1,0 +1,25 @@
+PRISM FOLD | Voltage-controlled wavefolder
+
+A classic West Coast synthesis technique with an original transfer function for TMA Rack. Instead of cutting off a waveform above a threshold, the circuit folds the peaks back on themselves repeatedly. Try a sine or triangle oscillator to hear the extra harmonics.
+
+PATCH POINTS
+IN: Mono audio input, nominal -1 to +1.
+DRIVE CV: Bipolar modulation of drive, in gain units per volt set by CV AMT. Unpatched reads 0.
+BIAS CV: Adds 0.25 per volt to the bias knob; combined bias is limited to +/-2.
+FOLD: Pure folded, DC-filtered audio, independent of MIX.
+OUT: Dry/wet blend of IN and FOLD.
+
+CONTROLS
+DRIVE (1-12x): Input gain before folding. At 1x with BIAS=0 and ROUND=0, a nominal input stays in the first linear region. More gain creates more folds and stronger harmonics.
+BIAS (-1 to +1): Shift the input relative to fold thresholds; changes even/odd harmonic balance.
+ROUND (0-1): Morph from sharp triangular folds to rounded sine-shaped folds. This shapes the whole transfer curve, not just the corners.
+CV AMT (-4 to +4x/V): Attenuvert DRIVE CV. Positive values increase the gain with positive CV; negative values reverse the modulation.
+MIX (0-1): Dry/wet blend at OUT. 0 is dry, 1 is the same as FOLD. Nominal outputs are bounded to +/-1.
+
+FIRST PATCH
+MIDI IN -> MIDI TO CV -> sine VCO -> IN. Connect OUT to a VCA controlled by an ADSR from the MIDI gate, then to OUTPUT. Start with DRIVE=3.5, BIAS=0, ROUND=0.45, CV AMT=2, MIX=0.85.
+Connect a slow LFO to DRIVE CV for moving timbre, or envelope CV for brighter attacks. Connect VCO OUT and FOLD to Scope A AUDIO and B AUDIO to compare the original and folded waveforms (try XY mode to view the transfer curve).
+Try bias modulation with a second LFO at 0.1 Hz.
+
+DETAILS
+The fold uses a period-4 triangular transfer function. An approximately 10 Hz DC-removal stage on the wet path reduces static bias at the audio output; it also attenuates very slow signals. No persistent DSP state is saved to patches. Audio-rate modulation is supported. This single-rate digital wavefolder has no oversampling; high drive and high pitches can produce aliasing. Use lower pitches or gentler settings when you want a cleaner spectrum. Start with a low monitoring level.
